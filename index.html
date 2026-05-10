@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DapurAI - Asisten Dapur Pintar</title>
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'var(--md-sys-color-primary)',
+                        'on-primary': 'var(--md-sys-color-on-primary)',
+                        'primary-container': 'var(--md-sys-color-primary-container)',
+                        'on-primary-container': 'var(--md-sys-color-on-primary-container)',
+                        secondary: 'var(--md-sys-color-secondary)',
+                        'on-secondary': 'var(--md-sys-color-on-secondary)',
+                        error: 'var(--md-sys-color-error)',
+                        'on-error': 'var(--md-sys-color-on-error)',
+                        success: 'var(--md-sys-color-success)',
+                        surface: 'var(--md-sys-color-surface)',
+                        'on-surface': 'var(--md-sys-color-on-surface)',
+                        'surface-variant': 'var(--md-sys-color-surface-variant)',
+                        'on-surface-variant': 'var(--md-sys-color-on-surface-variant)',
+                        outline: 'var(--md-sys-color-outline)',
+                        'outline-variant': 'var(--md-sys-color-outline-variant)',
+                        'surface-container-lowest': 'var(--md-sys-color-surface-container-lowest)',
+                        'surface-container-low': 'var(--md-sys-color-surface-container-low)',
+                        'surface-container': 'var(--md-sys-color-surface-container)',
+                        'surface-container-high': 'var(--md-sys-color-surface-container-high)',
+                        'surface-container-highest': 'var(--md-sys-color-surface-container-highest)',
+                    },
+                    borderRadius: {
+                        'full': '9999px',
+                        'xl': '12px',
+                        '2xl': '16px',
+                        '3xl': '24px',
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar Desktop -->
+        <aside class="sidebar-desktop">
+            <div class="flex items-center gap-3 mb-10 px-4">
+                <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg">
+                    <span class="material-icons-outlined">soup_kitchen</span>
+                </div>
+                <h1 class="text-xl font-bold text-on-surface tracking-tight">DapurAI</h1>
+            </div>
+
+            <nav class="flex-grow">
+                <div class="nav-drawer-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <span class="material-icons-outlined">auto_awesome</span>
+                    <span>Asisten AI</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="pantry" onclick="switchTab('pantry')">
+                    <span class="material-icons-outlined">kitchen</span>
+                    <span>Isi Kulkas</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="rekomendasi" onclick="switchTab('rekomendasi')">
+                    <span class="material-icons-outlined">restaurant_menu</span>
+                    <span>Resep</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="riwayat" onclick="switchTab('riwayat')">
+                    <span class="material-icons-outlined">menu_book</span>
+                    <span>Buku Resep</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="ensiklopedia" onclick="switchTab('ensiklopedia')">
+                    <span class="material-icons-outlined">local_library</span>
+                    <span>Ensiklopedia</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="cuaca" onclick="switchTab('cuaca')">
+                    <span class="material-icons-outlined">wb_sunny</span>
+                    <span>Cuaca & Trend</span>
+                </div>
+                <div class="nav-drawer-item" data-tab="video" onclick="switchTab('video')">
+                    <span class="material-icons-outlined">play_circle</span>
+                    <span>Video Tutorial</span>
+                </div>
+            </nav>
+
+            <div class="pt-6 mt-6 border-t border-outline-variant px-2">
+                <div class="nav-drawer-item" onclick="openSettingsModal()">
+                    <span class="material-icons-outlined">settings</span>
+                    <span>Pengaturan</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Header Mobile (Hanya muncul di Mobile/Tablet kecil) -->
+        <header class="lg:hidden">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-on-primary">
+                    <span class="material-icons-outlined text-sm">soup_kitchen</span>
+                </div>
+                <h1 class="text-lg font-bold text-on-surface leading-tight">DapurAI</h1>
+            </div>
+            <button onclick="openSettingsModal()"
+                class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors border border-outline-variant">
+                <span class="material-icons-outlined">settings</span>
+            </button>
+        </header>
+
+        <!-- Navigation Mobile (Bottom) -->
+        <nav class="bottom-nav md:hidden">
+            <div class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                <span class="material-icons-outlined">auto_awesome</span>
+                <span class="nav-label">Asisten</span>
+            </div>
+            <div class="nav-item" data-tab="pantry" onclick="switchTab('pantry')">
+                <span class="material-icons-outlined">kitchen</span>
+                <span class="nav-label">Kulkas</span>
+            </div>
+            <div class="nav-item" data-tab="rekomendasi" onclick="switchTab('rekomendasi')">
+                <span class="material-icons-outlined">restaurant_menu</span>
+                <span class="nav-label">Resep</span>
+            </div>
+            <!-- FAB Toggle -->
+            <div class="nav-item" id="fab-toggle" onclick="toggleFabMenu()">
+                <div class="fab-icon-wrapper">
+                    <span class="material-icons-outlined" id="fab-icon">grid_view</span>
+                </div>
+                <span class="nav-label">Menu</span>
+            </div>
+        </nav>
+
+        <!-- FAB Expandable Menu Overlay -->
+        <div id="fab-menu-overlay" class="fab-menu-overlay" onclick="toggleFabMenu()">
+            <div class="fab-menu-content" onclick="event.stopPropagation()">
+                <div class="fab-menu-items">
+                    <div class="fab-menu-item" data-tab="riwayat" onclick="switchTab('riwayat')">
+                        <span class="material-icons-outlined">menu_book</span>
+                        <span>Buku Resep</span>
+                    </div>
+                    <div class="fab-menu-item" data-tab="ensiklopedia" onclick="switchTab('ensiklopedia')">
+                        <span class="material-icons-outlined">local_library</span>
+                        <span>Ensiklopedia</span>
+                    </div>
+                    <div class="fab-menu-item" data-tab="cuaca" onclick="switchTab('cuaca')">
+                        <span class="material-icons-outlined">wb_sunny</span>
+                        <span>Cuaca & Trend</span>
+                    </div>
+                    <div class="fab-menu-item" data-tab="video" onclick="switchTab('video')">
+                        <span class="material-icons-outlined">play_circle</span>
+                        <span>Video Tutorial</span>
+                    </div>
+                    <div class="fab-menu-item" onclick="openSettingsModal(); toggleFabMenu();">
+                        <span class="material-icons-outlined">settings</span>
+                        <span>Pengaturan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="flex-grow w-full">
+
+            <!-- Dashboard (Voice Assistant) -->
+            <div id="page-dashboard" class="page active px-5 py-2 space-y-4">
+                <div class="animate-fade-in-up stagger-1 text-center">
+                    <h2 id="dash-greeting" class="text-xl font-bold text-on-surface">Halo! 👋</h2>
+                    <p class="text-xs text-on-surface-variant">Sebutkan sisa bahan di kulkasmu.</p>
+                </div>
+                
+                <!-- Voice & Camera Input Area -->
+                <div class="flex flex-col items-center justify-center py-2 animate-fade-in-up stagger-2">
+                    <!-- Main Mic Action -->
+                    <div class="relative mb-6">
+                        <div id="mic-ripple" class="absolute inset-0 bg-primary opacity-20 rounded-full scale-150 animate-ping hidden"></div>
+                        <button id="btn-mic" onclick="toggleVoice()" class="relative z-10 w-28 h-28 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_8px_24px_rgba(11,87,208,0.4)] transition-all hover:scale-105 active:scale-95">
+                            <span id="mic-icon" class="material-icons-outlined text-6xl">mic</span>
+                        </button>
+                        <p id="voice-status" class="text-xs font-bold text-primary mt-3 text-center absolute -bottom-8 left-1/2 -translate-x-1/2 w-48">Ketuk & Bicara</p>
+                    </div>
+
+                    <!-- Secondary Actions -->
+                    <div class="flex gap-10 items-center justify-center mt-12 mb-6">
+                        <!-- Camera Button -->
+                        <div class="flex flex-col items-center gap-2">
+                            <button onclick="openCameraModal()" class="w-14 h-14 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm transition-transform hover:scale-105 active:scale-95 border border-outline-variant">
+                                <span class="material-icons-outlined text-2xl">camera_alt</span>
+                            </button>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Foto</span>
+                        </div>
+
+                        <!-- Type Button -->
+                        <div class="flex flex-col items-center gap-2">
+                            <button onclick="toggleTextInput()" class="w-14 h-14 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm transition-transform hover:scale-105 active:scale-95 border border-outline-variant">
+                                <span class="material-icons-outlined text-2xl">edit_note</span>
+                            </button>
+                            <span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Ketik</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Fallback Text Input -->
+                    <div id="text-input-container" class="w-full max-w-sm opacity-0 scale-95 translate-y-4 hidden transition-all duration-500 ease-out">
+                        <div class="relative flex items-center">
+                            <input type="text" id="voice-fallback-input" 
+                                class="w-full px-5 py-3 bg-surface-container border border-outline-variant rounded-full text-sm font-medium text-on-surface placeholder:text-on-surface-variant/50 focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-high transition-all" 
+                                placeholder="Cari bahan (mis: ayam, kecap...)" 
+                                onkeydown="if(event.key==='Enter') generateFromFallback()">
+                            
+                            <button onclick="generateFromFallback()" 
+                                class="absolute right-1.5 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-md hover:scale-105 active:scale-95 transition-all">
+                                <span class="material-icons-outlined text-lg">send</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transcript Area -->
+                <div id="transcript-container"
+                    class="m3-card !bg-surface-container-highest animate-fade-in-up stagger-3 hidden">
+                    <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Yang Anda
+                        Ucapkan:</h3>
+                    <p id="voice-transcript" class="text-on-surface text-lg italic text-center py-2">...</p>
+                    <div class="flex justify-center gap-3 mt-4">
+                        <button onclick="clearTranscript()"
+                            class="m3-btn-sec !text-error !border-error text-xs h-8">Hapus</button>
+                        <button onclick="generateFromVoice()" class="m3-btn text-xs h-8">Cari Resep Ini</button>
+                    </div>
+                </div>
+
+                <div class="animate-fade-in-up stagger-4 pt-6 border-t border-outline-variant">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-on-surface">Ringkasan Kulkas</h3>
+                        <button onclick="switchTab('pantry')"
+                            class="text-sm text-primary font-medium hover:underline">Lihat Semua</button>
+                    </div>
+                    <div id="dash-pantry-preview" class="flex flex-wrap gap-2">
+                        <!-- Injected by JS (Chips style) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pantry (Isi Kulkas & Bumbu) -->
+            <div id="page-pantry" class="page p-5 space-y-6">
+                <div class="animate-fade-in-up stagger-1">
+                    <h2 class="text-2xl font-bold text-on-surface mb-1">Isi Kulkas & Dapur 📦</h2>
+                    <p class="text-sm text-on-surface-variant">Klik untuk menambahkan bahan yang Anda miliki saat ini.
+                    </p>
+                </div>
+
+                <div class="animate-fade-in-up stagger-2">
+                    <h3 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-2">Pilih Cepat</h3>
+
+                    <!-- Filter Chips -->
+                    <div id="pantry-filter-chips" class="filter-chips-container mb-3">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <div id="pantry-grid" class="pantry-grid">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-outline-variant animate-fade-in-up stagger-3">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-bold text-on-surface">Tersedia di Dapur (<span
+                                id="pantry-count">0</span>)</h3>
+                        <button onclick="clearPantry()"
+                            class="text-sm text-error font-medium hover:underline">Kosongkan</button>
+                    </div>
+                    <div id="pantry-stock-list" class="space-y-3">
+                        <!-- Injected by JS -->
+                    </div>
+                    
+                    <div class="mt-6 p-4 rounded-3xl bg-secondary-container/20 border border-outline-variant flex flex-col gap-2">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="material-icons-outlined text-primary">local_grocery_store</span>
+                            <h4 class="font-bold text-sm text-on-surface">Bahan Masih Kurang?</h4>
+                        </div>
+                        <p class="text-xs text-on-surface-variant">Cari toko kelontong atau supermarket terdekat untuk melengkapi bahan masakanmu.</p>
+                        <button onclick="findNearbyStores()" class="m3-btn-sec !h-10 w-full justify-center mt-1">
+                            <span class="material-icons-outlined">map</span>
+                            Cari Toko Terdekat
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center">
+                    <button onclick="goToRekomendasi()" class="m3-btn w-full py-3 text-lg">
+                        <span class="material-icons-outlined">auto_awesome</span>
+                        Buat Resep dari Dapur
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rekomendasi (Resep) -->
+            <div id="page-rekomendasi" class="page p-5 space-y-6">
+                <div class="animate-fade-in-up stagger-1">
+                    <h2 class="text-2xl font-bold text-on-surface mb-1">Ide Resep AI ✨</h2>
+                    <p class="text-sm text-on-surface-variant">Rekomendasi masakan dari bahan yang Anda punya.</p>
+                </div>
+
+                <button onclick="generateRecommendations()" id="btn-generate"
+                    class="m3-btn w-full py-3 text-lg shadow-sm animate-fade-in-up stagger-2">
+                    <span class="material-icons-outlined">auto_fix_high</span>
+                    Racik Resep Sekarang
+                </button>
+
+                <div id="rekomendasi-loading" class="hidden space-y-4 mt-6">
+                    <div class="m3-card space-y-3">
+                        <div class="skeleton h-6 w-2/3"></div>
+                        <div class="flex gap-2">
+                            <div class="skeleton h-4 w-16"></div>
+                            <div class="skeleton h-4 w-16"></div>
+                        </div>
+                        <div class="skeleton h-24 w-full mt-2"></div>
+                    </div>
+                    <p class="text-center text-sm text-on-surface-variant animate-pulse mt-4">Koki AI sedang memikirkan
+                        resep sedap...</p>
+                </div>
+
+                <div id="rekomendasi-results" class="space-y-4 mt-2">
+                    <!-- Injected by JS -->
+                    <div class="text-center text-on-surface-variant py-10" id="rekomendasi-placeholder">
+                        <span class="material-icons-outlined text-4xl mb-2 opacity-50">ramen_dining</span>
+                        <p>Klik tombol di atas untuk melihat ide masakan dari AI.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Riwayat (Buku Resep) -->
+            <div id="page-riwayat" class="page p-5 space-y-6">
+                <div class="flex justify-between items-center animate-fade-in-up stagger-1">
+                    <div>
+                        <h2 class="text-2xl font-bold text-on-surface mb-1">Buku Resep 📖</h2>
+                        <p class="text-sm text-on-surface-variant">Resep lezat yang sudah Anda simpan.</p>
+                    </div>
+                    <button onclick="resetHistory()"
+                        class="m3-btn-sec text-sm py-2 px-4 shadow-sm !border-error !text-error hover:!bg-error-container">
+                        Hapus Semua
+                    </button>
+                </div>
+
+                <div class="animate-fade-in-up stagger-2">
+                    <div id="riwayat-list" class="space-y-3 mt-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ensiklopedia Masakan -->
+            <div id="page-ensiklopedia" class="page p-5 space-y-6">
+                <div class="animate-fade-in-up stagger-1">
+                    <h2 class="text-2xl font-bold text-on-surface mb-1">Ensiklopedia Masakan 📚</h2>
+                    <p class="text-sm text-on-surface-variant">Koleksi resep masakan Nusantara, daerah, dan kekinian.
+                    </p>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="animate-fade-in-up stagger-2">
+                    <div id="ensi-filter-chips" class="filter-chips-container mb-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="animate-fade-in-up stagger-2">
+                    <div class="relative">
+                        <span
+                            class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                        <input type="text" id="ensi-search"
+                            class="m3-input !pl-10 !rounded-full !border !border-outline-variant !border-b-outline-variant"
+                            placeholder="Cari resep (mis: rendang, soto...)" oninput="filterEnsiklopedia()">
+                    </div>
+                </div>
+
+                <!-- Recipe Grid -->
+                <div id="ensi-grid" class="space-y-3 animate-fade-in-up stagger-3">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Cuaca & Trend -->
+            <div id="page-cuaca" class="page p-5 space-y-6">
+                <div class="animate-fade-in-up stagger-1">
+                    <h2 class="text-2xl font-bold text-on-surface mb-1">Cuaca & Trend 🌤️</h2>
+                    <p class="text-sm text-on-surface-variant">Rekomendasi makanan sesuai cuaca dan tren terkini.</p>
+                </div>
+
+                <!-- Weather Card -->
+                <div class="animate-fade-in-up stagger-2">
+                    <div id="weather-card" class="weather-card rounded-3xl p-6 text-white relative overflow-hidden">
+                        <div class="weather-bg-anim"></div>
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <p class="text-sm opacity-80 mb-1">Cuaca Sekarang</p>
+                                    <h3 id="weather-city" class="text-lg font-bold">Mendeteksi lokasi...</h3>
+                                    <p id="weather-desc" class="text-3xl font-bold mt-1">--°C</p>
+                                    <p id="weather-condition" class="text-sm opacity-90 mt-1">--</p>
+                                </div>
+                                <span id="weather-icon" class="text-6xl">🌤️</span>
+                            </div>
+                            <button onclick="getWeatherSuggestions()" id="btn-weather-suggest"
+                                class="mt-4 bg-white bg-opacity-20 hover:bg-opacity-30 border border-white border-opacity-40 text-white text-sm font-medium px-4 py-2 rounded-full transition-all flex items-center gap-2">
+                                <span class="material-icons-outlined text-sm">auto_awesome</span>
+                                Cari Makanan untuk Cuaca Ini
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Suggestions -->
+                <div id="weather-suggestions-section" class="hidden animate-fade-in-up stagger-3">
+                    <h3 class="text-lg font-bold text-on-surface mb-3">Rekomendasi Cuaca 🍽️</h3>
+                    <div id="weather-loading" class="hidden flex flex-col items-center gap-2 py-6">
+                        <span class="material-icons-outlined text-primary text-4xl animate-spin">refresh</span>
+                        <p class="text-sm text-on-surface-variant">AI memilihkan makanan terbaik...</p>
+                    </div>
+                    <div id="weather-results" class="space-y-3"></div>
+                </div>
+
+                <!-- Trending Section -->
+                <div class="animate-fade-in-up stagger-4">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="material-icons-outlined text-primary">trending_up</span>
+                        <h3 class="text-lg font-bold text-on-surface">Makanan Trending 🔥</h3>
+                    </div>
+                    <div id="trending-grid" class="space-y-3">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Tutorial -->
+            <div id="page-video" class="page p-5 space-y-6">
+                <div class="animate-fade-in-up stagger-1">
+                    <h2 class="text-2xl font-bold text-on-surface mb-1">Video Tutorial 🎬</h2>
+                    <p class="text-sm text-on-surface-variant">Tutorial memasak dari YouTube.</p>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="animate-fade-in-up stagger-2">
+                    <div class="flex gap-2">
+                        <div class="relative flex-grow">
+                            <span
+                                class="material-icons-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+                            <input type="text" id="video-search-input"
+                                class="m3-input !pl-10 !rounded-full !border !border-outline-variant"
+                                placeholder="Cari resep video (mis: rendang, bakso...)"
+                                onkeydown="if(event.key==='Enter') searchVideos()">
+                        </div>
+                        <button onclick="searchVideos()" class="m3-btn !px-4">
+                            <span class="material-icons-outlined">search</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Category Chips -->
+                <div class="animate-fade-in-up stagger-2">
+                    <div class="filter-chips-container">
+                        <button class="m3-chip active" onclick="searchVideoCategory('masakan nusantara indonesia')"
+                            id="vchip-nusantara">Nusantara</button>
+                        <button class="m3-chip" onclick="searchVideoCategory('resep kekinian viral')"
+                            id="vchip-kekinian">Kekinian</button>
+                        <button class="m3-chip" onclick="searchVideoCategory('masakan tradisional daerah')"
+                            id="vchip-tradisional">Tradisional</button>
+                        <button class="m3-chip" onclick="searchVideoCategory('resep ayam mudah')"
+                            id="vchip-ayam">Ayam</button>
+                        <button class="m3-chip" onclick="searchVideoCategory('resep mie seafood')"
+                            id="vchip-seafood">Seafood</button>
+                        <button class="m3-chip" onclick="searchVideoCategory('kue jajanan pasar')" id="vchip-kue">Kue &
+                            Jajanan</button>
+                    </div>
+                </div>
+
+                <!-- Video Loading -->
+                <div id="video-loading" class="hidden flex flex-col items-center gap-2 py-6 animate-fade-in-up">
+                    <span class="material-icons-outlined text-primary text-4xl animate-spin">refresh</span>
+                    <p class="text-sm text-on-surface-variant">Mencari video tutorial...</p>
+                </div>
+
+                <!-- Video Grid -->
+                <div id="video-grid" class="space-y-3 animate-fade-in-up stagger-3">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer
+                class="text-center text-xs text-on-surface-variant py-4 border-t border-outline-variant mt-auto w-full pb-24 md:pb-6">
+                👨‍🍳 DapurAI - Selamatkan bahan sisa, kurangi pemborosan.<br>
+                &copy; 2026
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals & Toasts Container -->
+    <div id="toast-container"></div>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="modal-overlay">
+        <div class="modal-content !max-w-sm">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="material-icons-outlined text-error text-3xl">warning</span>
+                <h3 id="confirm-title" class="text-xl font-bold text-on-surface leading-tight">Konfirmasi</h3>
+            </div>
+            <p id="confirm-text" class="text-sm text-on-surface-variant mb-6">Apakah Anda yakin?</p>
+            <div class="flex justify-end gap-3">
+                <button onclick="closeModal('confirm-modal')" class="m3-btn-sec border-none">Batal</button>
+                <button onclick="executeConfirm()"
+                    class="m3-btn !bg-error hover:!bg-red-700 !text-on-error !border-none">Ya, Yakin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-xl font-bold text-on-surface">Pengaturan</h3>
+                <button onclick="closeModal('settings-modal')" class="text-on-surface-variant hover:text-on-surface">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+
+
+
+            <div class="mt-6 border-t border-outline-variant pt-4 flex justify-between gap-3">
+                <button onclick="logout()" class="m3-btn-sec !border-error !text-error hover:!bg-error-container">Keluar
+                    Akun</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recipe Detail Modal -->
+    <div id="recipe-modal" class="modal-overlay">
+        <div class="modal-content w-full max-w-md">
+            <div class="flex justify-between items-start mb-4">
+                <h3 id="recipe-title" class="text-xl font-bold text-on-surface leading-tight pr-4">Nama Resep</h3>
+                <button onclick="closeModal('recipe-modal')" class="text-on-surface-variant hover:text-on-surface">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-4" id="recipe-ingredients-chips">
+                <!-- Bahan chips injected here -->
+            </div>
+
+            <h4 class="font-bold text-on-surface mb-2">Langkah Memasak:</h4>
+            <ol id="recipe-steps" class="list-decimal list-inside text-sm space-y-2 text-on-surface-variant mb-4 pl-1">
+                <!-- Injected by JS -->
+            </ol>
+
+            <div class="flex flex-col gap-2 mb-4">
+                <button id="btn-voice-guide" onclick="toggleVoiceGuidance()" class="m3-btn-sec w-full justify-center">
+                    <span class="material-icons-outlined">record_voice_over</span>
+                    Mulai Panduan Suara
+                </button>
+                <button onclick="askForSubstitutes()" class="m3-btn-sec w-full justify-center !border-secondary !text-secondary">
+                    <span class="material-icons-outlined">swap_horiz</span>
+                    Cari Substitusi Bahan
+                </button>
+            </div>
+
+            <!-- YouTube search button inside recipe modal -->
+            <button id="btn-cari-video-resep" onclick="searchRecipeVideo()"
+                class="m3-btn-sec w-full justify-center mb-3">
+                <span class="material-icons-outlined">play_circle</span>
+                Cari Video Tutorial
+            </button>
+
+            <button id="btn-simpan-resep" onclick="saveRecipe()" class="m3-btn w-full justify-center">
+                <span class="material-icons-outlined">bookmark</span>
+                Simpan ke Buku Resep
+            </button>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div id="video-modal" class="modal-overlay">
+        <div class="modal-content !p-0 !overflow-hidden w-full max-w-2xl">
+            <div class="flex justify-between items-center p-4 border-b border-outline-variant">
+                <h3 id="video-modal-title" class="text-base font-bold text-on-surface leading-tight pr-4 line-clamp-1">
+                    Video Tutorial</h3>
+                <button onclick="closeVideoModal()" class="text-on-surface-variant hover:text-on-surface">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="video-embed-container">
+                <iframe id="video-iframe" src="" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen class="w-full" style="aspect-ratio:16/9;"></iframe>
+            </div>
+            <div class="p-4">
+                <p id="video-modal-channel" class="text-xs text-on-surface-variant"></p>
+                <p id="video-modal-desc" class="text-sm text-on-surface mt-1 line-clamp-2"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="camera-modal" class="modal-overlay">
+        <div class="modal-content w-full max-w-md">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-on-surface">Foto Isi Kulkas 📸</h3>
+                <button onclick="closeCameraModal()" class="text-on-surface-variant hover:text-on-surface">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+
+            <!-- Camera Preview -->
+            <div class="relative rounded-2xl overflow-hidden bg-black" style="aspect-ratio:4/3;">
+                <video id="camera-video" autoplay playsinline class="w-full h-full object-cover"></video>
+                <canvas id="camera-canvas" class="hidden"></canvas>
+                <div id="camera-result-preview" class="hidden w-full h-full">
+                    <img id="camera-snapshot-img" class="w-full h-full object-cover" alt="Hasil foto">
+                </div>
+
+                <!-- Overlay: scanning frame -->
+                <div id="camera-scan-overlay"
+                    class="absolute inset-0 pointer-events-none flex items-center justify-center">
+                    <div class="w-3/4 h-3/4 border-2 border-white opacity-50 rounded-2xl"></div>
+                </div>
+            </div>
+
+            <!-- Camera Actions -->
+            <div id="camera-actions-shoot" class="mt-4 flex justify-center gap-4">
+                <label class="m3-btn-sec text-sm cursor-pointer justify-center">
+                    <span class="material-icons-outlined">photo_library</span> Pilih Foto
+                    <input type="file" id="camera-file-input" accept="image/*" class="hidden"
+                        onchange="handleFileUpload(event)">
+                </label>
+                <button onclick="takeSnapshot()" class="m3-btn text-sm">
+                    <span class="material-icons-outlined">camera_alt</span> Ambil Foto
+                </button>
+            </div>
+
+            <div id="camera-actions-analyze" class="mt-4 hidden flex justify-center gap-4">
+                <button onclick="retakePhoto()" class="m3-btn-sec text-sm">
+                    <span class="material-icons-outlined">replay</span> Ulangi Foto
+                </button>
+                <button onclick="analyzePhoto()" class="m3-btn text-sm">
+                    <span class="material-icons-outlined">auto_awesome</span> Analisis AI
+                </button>
+            </div>
+
+            <!-- Camera Analyzing Loading -->
+            <div id="camera-loading" class="hidden mt-4 flex flex-col items-center gap-2">
+                <span class="material-icons-outlined text-primary text-4xl animate-spin">refresh</span>
+                <p class="text-sm text-on-surface-variant">AI sedang memindai bahan makanan...</p>
+            </div>
+
+            <!-- Camera Result -->
+            <div id="camera-result" class="hidden mt-4">
+                <h4 class="text-sm font-bold text-on-surface-variant uppercase tracking-wider mb-2">Bahan Terdeteksi:
+                </h4>
+                <div id="camera-detected-chips" class="flex flex-wrap gap-2 mb-4">
+                    <!-- Injected by JS -->
+                </div>
+                <button onclick="cameraAddToPantryAndRecipe()" class="m3-btn w-full">
+                    <span class="material-icons-outlined">restaurant_menu</span>
+                    Tambahkan & Cari Resep
+                </button>
+            </div>
+        </div>
+    </div>
+    <div id="login-modal" class="modal-overlay" style="background-color: var(--md-sys-color-surface-container-lowest);">
+        <div class="modal-content text-center !bg-transparent !shadow-none">
+            <div
+                class="w-16 h-16 rounded-full bg-primary mx-auto flex items-center justify-center text-on-primary font-bold text-3xl mb-4 shadow-sm">
+                <span class="material-icons-outlined">soup_kitchen</span>
+            </div>
+            <h2 class="text-2xl font-bold text-on-surface mb-2">DapurAI</h2>
+            <p class="text-on-surface-variant mb-8 text-sm">Masuk untuk menyinkronkan bahan kulkas dan menyimpan buku
+                resep masakan Anda.</p>
+
+            <button id="btn-login-google" onclick="loginWithGoogle()"
+                class="w-full flex items-center justify-center gap-3 bg-white text-gray-700 py-3 rounded-full font-medium shadow-sm border border-gray-200 hover:bg-gray-50 transition-colors">
+                <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+                Lanjutkan dengan Google
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/script.js"></script>
+
+</body>
+
+</html>
